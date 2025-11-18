@@ -19,18 +19,17 @@ const CartPage = () => {
                             </div>
                             <div className="card-item-right">
                                 <div className="card-item-right-count">
-                                    <button onClick={() => {
+                                    <button className="btn" onClick={() => {
                                         addCart(item)
                                     }}>+</button>
-                                    <span>{item.count}</span>
-                                    <button onClick={() => {
-
+                                    <span className="price">{item.count}</span>
+                                    <button className="btn" onClick={() => {
                                        if(item.count > 1) decrementCart(item)
                                     
                                     }}>-</button>
                                 </div>
                                 <p>${(item.price * item.count).toFixed(2)}</p>
-                                <button onClick={() => {
+                                <button className="btn-delete" onClick={() => {
                                     deleteCart(item)
                                 }}>delete</button>
                             </div>
@@ -38,7 +37,7 @@ const CartPage = () => {
                     })
                 }
 
-                <p>Total: ${cartList.reduce((acc, rec) => {
+                <p className="price-total">Total: ${cartList.reduce((acc, rec) => {
                     return acc + (rec.count * rec.price)
                 }, 0).toFixed(2)}</p>
             </div>

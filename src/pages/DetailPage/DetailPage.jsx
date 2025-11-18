@@ -29,7 +29,7 @@ const DetailPage = () => {
                     <p className="detail-text">{data.description}</p>
                     <p className="detail-text">{data.category}</p>
                     <div className="detail-block">
-                        <p>${data.price}</p>
+                        <p className="detail-price">${data.price}</p>
                         <div>
                             <button className="detail-btn" onClick={()=>{
                                 addCart(data)
